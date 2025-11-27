@@ -3,6 +3,7 @@ package com.gym.workload.listener;
 import com.gym.workload.config.JmsConfig;
 import com.gym.workload.dto.TrainerWorkloadRequest;
 import com.gym.workload.service.TrainerWorkloadService;
+import com.gym.workload.service.TrainerTrainingSummaryService;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,6 +21,7 @@ public class TrainerWorkloadListener {
     private static final Logger log = LoggerFactory.getLogger(TrainerWorkloadListener.class);
 
     private final TrainerWorkloadService workloadService;
+    private final TrainerTrainingSummaryService trainingSummaryService;
 
     @JmsListener(destination = JmsConfig.TRAINER_WORKLOAD_QUEUE)
     public void handleTrainerWorkload(TrainerWorkloadRequest request,
@@ -38,6 +40,7 @@ public class TrainerWorkloadListener {
                     txId);
 
             workloadService.applyWorkload(request);
+            trainingSummaryService.process(request);
         } finally {
             MDC.remove("transactionId");
         }
