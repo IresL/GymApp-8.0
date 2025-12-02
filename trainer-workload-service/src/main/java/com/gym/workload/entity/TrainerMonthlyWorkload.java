@@ -5,6 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Column;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -24,8 +25,11 @@ public class TrainerMonthlyWorkload {
     private String trainerLastName;
     private boolean active;
 
+    @Column(name = "year_value")
     private int year;
-    private int month; // 1-12
+
+    @Column(name = "month_value") // 1-12
+    private int month;
 
     private int totalDuration; // minutes
 }
